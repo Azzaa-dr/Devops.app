@@ -10,13 +10,23 @@ pipeline {
             }
         }
 
-        stage('2 - Backend Build & Test') {
-            steps {
-                dir('backend') {
-                    sh 'mvn clean verify'
-                }
+       
+stage('2 - Backend Build & Test') {
+    steps {
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'mysql-db-credentials',
+                usernameVariable: 'DB_USERNAME',
+                passwordVariable: 'DB_PASSWORD'
+            )
+        ]) {
+            dir('backend') {
+                sh 'mvn clean verify'
             }
         }
+    }
+}
+
 
         stage('3 - Frontend Build') {
             steps {
